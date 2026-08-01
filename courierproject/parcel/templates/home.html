@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Courier Parcel System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#F8F4E8;
+    margin:0;
+}
+
+/* Navbar */
+
+.navbar{
+    background:#123524;
+    padding:15px 0;
+}
+
+.navbar-brand{
+    color:white !important;
+    font-size:28px;
+    font-weight:700;
+}
+
+.btn-login{
+
+    color:white;
+    border:2px solid white;
+    border-radius:30px;
+    padding:8px 22px;
+    transition:.3s;
+
+}
+
+.btn-login:hover{
+
+    background:white;
+    color:#123524;
+
+}
+
+.btn-signup{
+
+    background:#6B4F3B;
+    color:white;
+    border-radius:30px;
+    padding:8px 22px;
+    transition:.3s;
+
+}
+
+.btn-signup:hover{
+
+    background:#5A4030;
+    color:white;
+
+}
+
+/* Hero */
+
+.hero{
+
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+
+}
+
+.hero-text h1{
+
+    color:#123524;
+    font-size:54px;
+    font-weight:700;
+
+}
+
+.hero-text span{
+
+    color:#6B4F3B;
+
+}
+
+.hero-text p{
+
+    margin-top:20px;
+    color:#555;
+    font-size:18px;
+    line-height:1.8;
+
+}
+
+.hero-image{
+
+    text-align:center;
+
+}
+
+.hero-image i{
+
+    font-size:220px;
+    color:#123524;
+
+}
+
+/* Buttons */
+
+.btn-main,
+.btn-second{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    width:180px;
+    height:50px;
+
+    border-radius:40px;
+
+    font-weight:600;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.btn-main{
+
+    background:#123524;
+    color:white;
+
+}
+
+.btn-main:hover{
+
+    background:#1F4D3A;
+    color:white;
+
+}
+
+.btn-second{
+
+    background:#6B4F3B;
+    color:white;
+
+}
+
+.btn-second:hover{
+
+    background:#5A4030;
+    color:white;
+
+}
+
+/* Feature Cards */
+
+.features{
+
+    margin-bottom:60px;
+
+}
+
+.feature-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.feature-card i{
+
+    font-size:45px;
+
+    color:#123524;
+
+    margin-bottom:15px;
+
+}
+
+.feature-card h5{
+
+    color:#123524;
+
+    font-weight:600;
+
+}
+
+.feature-card p{
+
+    color:#666;
+
+}
+
+/* Footer */
+
+footer{
+
+    background:#123524;
+    color:white;
+    text-align:center;
+    padding:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg">
+
+<div class="container">
+
+<a class="navbar-brand" href="{% url 'home' %}">
+
+<i class="fa-solid fa-box"></i>
+
+Courier Parcel System
+
+</a>
+
+<div>
+
+{% if user.is_authenticated %}
+
+<span class="text-white me-3">
+
+<i class="fa-solid fa-user"></i>
+
+Welcome, {{ user.username }}
+
+</span>
+
+<a href="{% url 'logout' %}" class="btn btn-signup">
+
+<i class="fa-solid fa-right-from-bracket me-2"></i>
+
+Logout
+
+</a>
+
+{% else %}
+
+<a href="{% url 'login' %}" class="btn btn-login me-2">
+
+Login
+
+</a>
+
+<a href="{% url 'signup' %}" class="btn btn-signup">
+
+Sign Up
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- Hero -->
+
+<div class="container hero">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6 hero-text">
+
+<h1>
+
+Delivering <span>Trust</span><br>
+
+One Parcel at a Time
+
+</h1>
+
+<p>
+
+Manage your courier records with speed, security and simplicity.
+Track every shipment, organize parcel details and streamline deliveries with a modern management system.
+
+</p>
+
+<div class="mt-4 d-flex gap-3">
+
+<a href="{% url 'add_parcel' %}" class="btn btn-main">
+
+<i class="fa-solid fa-plus me-2"></i>
+
+Add Parcel
+
+</a>
+
+<a href="{% url 'view_parcels' %}" class="btn btn-second">
+
+<i class="fa-solid fa-list me-2"></i>
+
+View Parcels
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 hero-image">
+
+<i class="fa-solid fa-truck-fast"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Features -->
+
+<div class="container features">
+
+<div class="row">
+
+<div class="col-md-4 mb-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-box-open"></i>
+
+<h5>Parcel Management</h5>
+
+<p>
+
+Add, update and organize courier records with ease.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<h5>Reliable Tracking</h5>
+
+<p>
+
+Maintain sender, receiver and destination information efficiently.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="feature-card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h5>Secure Records</h5>
+
+<p>
+
+Protect parcel information using a clean and organized interface.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<footer>
+
+<i class="fa-solid fa-truck-fast"></i>
+
+&nbsp; Courier Parcel System • Secure • Reliable • Efficient
+
+</footer>
+
+</body>
+
+</html>

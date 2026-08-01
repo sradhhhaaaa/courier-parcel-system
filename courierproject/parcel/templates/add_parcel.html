@@ -1,0 +1,292 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Parcel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+<style>
+
+*{
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    background:#F8F4E8;
+    min-height:100vh;
+
+}
+
+.navbar{
+
+    background:#123524;
+
+}
+
+.navbar-brand{
+
+    color:white;
+    font-weight:bold;
+    font-size:24px;
+
+}
+
+.hero{
+
+    padding:40px;
+
+}
+
+.card{
+
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+}
+
+.card-header{
+
+    background:#123524;
+    color:white;
+    text-align:center;
+    padding:30px;
+
+}
+
+.card-header h2{
+
+    margin-top:10px;
+    font-weight:700;
+
+}
+
+.card-body{
+
+    padding:35px;
+
+    background:white;
+
+}
+
+label{
+
+    color:#123524;
+    font-weight:600;
+
+}
+
+.form-control{
+
+    border:2px solid #D7C7A8;
+    border-radius:12px;
+    padding:12px;
+
+}
+
+.form-control:focus{
+
+    border-color:#123524;
+    box-shadow:0 0 8px rgba(18,53,36,.2);
+
+}
+
+.btn-save{
+
+    background:#123524;
+    color:white;
+    padding:12px 35px;
+    border-radius:50px;
+    font-weight:600;
+
+}
+
+.btn-save:hover{
+
+    background:#1F4D3A;
+    color:white;
+
+}
+
+.btn-home{
+
+    background:#6B4F3B;
+    color:white;
+    padding:12px 35px;
+    border-radius:50px;
+    font-weight:600;
+
+}
+
+.btn-home:hover{
+
+    background:#563B2B;
+    color:white;
+
+}
+
+footer{
+
+    margin-top:30px;
+    text-align:center;
+    color:#6B4F3B;
+    font-weight:500;
+
+}
+
+.icon{
+
+    font-size:55px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg shadow">
+
+<div class="container">
+
+<a class="navbar-brand" href="{% url 'home' %}">
+<i class="fa-solid fa-box"></i>
+Courier Parcel System
+</a>
+
+</div>
+
+</nav>
+
+<div class="container hero">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card">
+
+<div class="card-header">
+
+<div class="icon">
+📦
+</div>
+
+<h2>Add New Parcel</h2>
+
+<p class="mb-0">
+Fill in the parcel details to register a new shipment.
+</p>
+
+</div>
+
+<div class="card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label>
+<i class="fa-solid fa-user"></i>
+Sender Name
+</label>
+
+{{ form.sender_name }}
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label>
+<i class="fa-solid fa-user-check"></i>
+Receiver Name
+</label>
+
+{{ form.receiver_name }}
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label>
+<i class="fa-solid fa-location-dot"></i>
+Destination
+</label>
+
+{{ form.destination }}
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label>
+<i class="fa-solid fa-phone"></i>
+Phone Number
+</label>
+
+{{ form.phone }}
+
+</div>
+
+</div>
+
+<div class="text-center mt-4">
+
+<button class="btn btn-save" type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Parcel
+
+</button>
+
+<a href="{% url 'home' %}" class="btn btn-home ms-3">
+
+<i class="fa-solid fa-house"></i>
+
+Home
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<footer>
+
+<i class="fa-solid fa-truck-fast"></i>
+
+Secure • Reliable • Fast Courier Management
+
+</footer>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
